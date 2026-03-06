@@ -1,0 +1,28 @@
+<div class="note-detail-container">
+    @if (loading()) {
+    <div class="loading">
+        <p>Chargement...</p>
+    </div>
+    } @else if (error()) {
+    <div class="error">
+        <p>{{ error() }}</p>
+        <button (click)="goBack()" class="btn-back">Retour à la liste</button>
+    </div>
+    } @else if (note()) {
+    <div class="note-detail">
+        <div class="note-header">
+            <button (click)="goBack()" class="btn-back">← Retour</button>
+            @if (authService.isAdmin()) {
+            <button (click)="deleteNote()" class="btn-delete">Supprimer</button>
+            }
+            <h1>{{ note()!.title }}</h1>
+        </div>
+        <div class="note-content">
+            <p>{{ note()!.content }}</p>
+        </div>
+        <div class="note-meta">
+            <span class="note-id">ID: {{ note()!.id }}</span>
+        </div>
+    </div>
+    }
+</div>

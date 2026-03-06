@@ -1,0 +1,15 @@
+<div class="note-list">
+    @for (note of notes(); track note.id) {
+    <div class="note-container">
+        <div class="note-wrapper" (click)="navigateToNote(note.id)">
+            <app-note [note]="note"></app-note>
+        </div>
+        @if (authService.isAdmin()) {
+        <button class="delete-btn" (click)="deleteNote(note.id, $event)">×</button>
+        }
+    </div>
+    }
+    @empty {
+    <p>Loading notes or no notes found...</p>
+    }
+</div>

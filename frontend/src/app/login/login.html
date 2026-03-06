@@ -1,0 +1,52 @@
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1>Connexion</h1>
+            <p>Connectez-vous pour accéder à vos notes</p>
+        </div>
+
+        @if (error()) {
+        <div class="error-message">
+            {{ error() }}
+        </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input id="username" type="text" formControlName="username" placeholder="Entrez votre nom d'utilisateur"
+                    [class.invalid]="username?.invalid && username?.touched" />
+                @if (username?.invalid && username?.touched) {
+                <span class="field-error">Le nom d'utilisateur est requis</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input id="password" type="password" formControlName="password" placeholder="Entrez votre mot de passe"
+                    [class.invalid]="password?.invalid && password?.touched" />
+                @if (password?.invalid && password?.touched) {
+                <span class="field-error">
+                    @if (password?.errors?.['required']) {
+                    Le mot de passe est requis
+                    } @else if (password?.errors?.['minlength']) {
+                    Le mot de passe doit contenir au moins 3 caractères
+                    }
+                </span>
+                }
+            </div>
+
+            <button type="submit" class="btn-login" [disabled]="loading()">
+                @if (loading()) {
+                <span>Connexion en cours...</span>
+                } @else {
+                <span>Se connecter</span>
+                }
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p class="hint">💡 Astuce : utilisez vos identifiants backend</p>
+        </div>
+    </div>
+</div>

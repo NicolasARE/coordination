@@ -1,0 +1,16 @@
+<main class="main">
+  <header class="header">
+    <h1>Sticky Notes</h1>
+    <nav class="nav">
+      @if (authService.currentUser()) {
+      <span class="username">{{ authService.currentUser()?.username }}</span>
+      <button class="btn-logout" (click)="logout()">Déconnexion</button>
+      } @else {
+      <a routerLink="/login" class="btn-login">Connexion</a>
+      }
+    </nav>
+  </header>
+  <div class="content">
+    <router-outlet />
+  </div>
+</main>
